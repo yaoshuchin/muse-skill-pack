@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動實作簡報平臺｜muse技能包-來自亮亮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="deck.css" />
+</head>
+<body class="plat">
+  <div id="app" hidden>
+    <header class="dk-top">
+      <div class="dk-top-left">
+        <a class="dk-home" href="../index.html">← 回首頁</a>
+        <div class="dk-tracks" id="dkTracks"></div>
+      </div>
+      <div class="dk-top-right">
+        <span class="dk-pill-info" id="dkProgressPill">本篇完成進度：0 / 0</span>
+        <button type="button" class="dk-export-btn" id="dkExport">下載本單元講義 (.md)</button>
+      </div>
+    </header>
+
+    <div class="dk-layout">
+      <aside class="dk-side">
+        <h2 class="dk-side-title">單元清單</h2>
+        <div class="dk-unit-list" id="dkUnitList"></div>
+      </aside>
+
+      <main class="dk-main">
+        <div class="dk-steps-bar" id="dkStepsBar"></div>
+        <section class="dk-stage" id="dkStage"></section>
+        <div class="dk-foot">
+          <button type="button" class="dk-nav-btn" id="dkPrev">◀ 上一頁</button>
+          <button type="button" class="dk-done-btn" id="dkDone">標記本步已完成</button>
+          <button type="button" class="dk-nav-btn" id="dkNext">下一頁 ▶</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/data/course-bundle.js"></script>
+  <script src="../assets/gate.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

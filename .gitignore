@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Logs & Temp
+*.log
+*.tmp
+tmp/
+scratch/
+
+# Node / Build artifacts (if added later)
+node_modules/
+dist/
+.env
+.env.*

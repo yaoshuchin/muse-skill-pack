@@ -1,0 +1,460 @@
+:root {
+  --pri: #3f7d3a;
+  --pri-dark: #2f602b;
+  --acc: #d9982f;
+  --acc-ink: #9a5a0b;
+  --pbg: #f1f5ea;
+  --ppanel: #ffffff;
+  --ppanel2: #f6f9f1;
+  --pline: #d9e3cf;
+  --ptext: #1f2a1d;
+  --pmuted: #5d6b58;
+  --danger: #b93a10;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.plat {
+  margin: 0;
+  background: var(--pbg);
+  color: var(--ptext);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.dk-top {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  min-height: 64px;
+  padding: 10px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--pline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dk-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dk-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--pline);
+  background: var(--ppanel2);
+  color: var(--ptext);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dk-home:hover {
+  border-color: var(--pri);
+  color: var(--pri);
+}
+
+.dk-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dk-track-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--pline);
+  background: #fff;
+  color: var(--pmuted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dk-track-btn.active {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: #fff;
+}
+
+.dk-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dk-pill-info {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ppanel2);
+  border: 1px solid var(--pline);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pri-dark);
+}
+
+.dk-export-btn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--pline);
+  background: #fff;
+  color: var(--ptext);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dk-export-btn:hover {
+  border-color: var(--pri);
+  color: var(--pri);
+}
+
+/* 版面主體 */
+.dk-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
+}
+
+.dk-side {
+  background: var(--ppanel);
+  border-right: 1px solid var(--pline);
+  padding: 18px 14px 80px;
+  overflow-y: auto;
+}
+
+.dk-side-title {
+  margin: 0 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--pmuted);
+}
+
+.dk-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dk-unit-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--ppanel2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dk-unit-btn:hover {
+  border-color: var(--pri);
+}
+
+.dk-unit-btn.active {
+  background: #e9f3e5;
+  border-color: var(--pri);
+}
+
+.dk-unit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pri);
+  margin-bottom: 4px;
+}
+
+.dk-unit-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ptext);
+  line-height: 1.4;
+}
+
+/* 右側簡報舞台 */
+.dk-main {
+  padding: 22px clamp(16px, 3vw, 40px) 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dk-steps-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dk-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pline);
+  background: #fff;
+  color: var(--pmuted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dk-step-pill.active {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: #fff;
+}
+
+.dk-step-pill.done:not(.active) {
+  background: #eaf4e7;
+  border-color: #9ec896;
+  color: var(--pri-dark);
+}
+
+.dk-stage {
+  background: var(--ppanel);
+  border: 1px solid var(--pline);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 10px 28px rgba(31, 42, 29, 0.06);
+}
+
+.dk-stage-head {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pline);
+}
+
+.dk-kicker {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7b2ff7, #c00680);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.dk-stage-head h1 {
+  margin: 10px 0 6px;
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.3;
+}
+
+.dk-stage-head p {
+  margin: 0;
+  color: var(--pmuted);
+  font-size: 15.5px;
+}
+
+.dk-cols {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.dk-block {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--ppanel2);
+  border: 1px solid var(--pline);
+}
+
+.dk-block h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.dk-block ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.dk-block li {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+}
+
+.dk-block p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.dk-stage code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(63, 125, 58, 0.12);
+  color: var(--pri-dark);
+  font-family: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+.dk-callout {
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #fff8eb;
+  border: 1px solid #eed29d;
+  border-left: 5px solid var(--acc);
+  font-size: 14.5px;
+}
+
+.dk-callout strong {
+  color: var(--acc-ink);
+}
+
+/* 右側程式/提示詞卡片 */
+.dk-panel {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #302c28;
+  background: #1f1b16;
+  color: #f3ede3;
+}
+
+.dk-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #2b2620;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dk-panel-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd7a8;
+}
+
+.dk-copy-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dk-copy-btn:hover {
+  background: var(--pri);
+  border-color: var(--pri);
+}
+
+.dk-code {
+  margin: 0;
+  padding: 16px;
+  font-family: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.dk-panel-foot {
+  padding: 12px 16px;
+  background: #26211c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #cfc6ba;
+}
+
+.dk-gen-link {
+  color: #ffd7a8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dk-gen-link:hover {
+  text-decoration: underline;
+}
+
+/* 底部切換列 */
+.dk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dk-nav-btn {
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--pline);
+  background: #fff;
+  color: var(--ptext);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dk-nav-btn:hover:not(:disabled) {
+  border-color: var(--pri);
+  color: var(--pri);
+}
+
+.dk-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dk-done-btn {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--pri);
+  background: #fff;
+  color: var(--pri);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dk-done-btn.is-done {
+  background: var(--pri);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .dk-layout {
+    grid-template-columns: 1fr;
+  }
+  .dk-side {
+    border-right: none;
+    border-bottom: 1px solid var(--pline);
+    padding-bottom: 16px;
+  }
+  .dk-cols {
+    grid-template-columns: 1fr;
+  }
+}

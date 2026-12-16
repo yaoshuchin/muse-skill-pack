@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>muse技能包-來自亮亮｜Google × AI Agent 校務自動化</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="app" hidden>
+    <!-- 頂部動態跑馬燈 -->
+    <div class="ticker" aria-label="課程單元速覽">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- 導覽列 -->
+    <header class="site-nav">
+      <div class="wrap site-nav-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">M</span>
+          <span>muse技能包-來自亮亮</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽">
+          <a class="nav-link" href="#prep">課前準備</a>
+          <a class="nav-link" href="#units">課程單元</a>
+          <a class="nav-link" href="#resources">工具與參考</a>
+          <a class="nav-link primary" href="gen.html">GAS 生成器</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero 區 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge">MUSE SKILL PACK · GOOGLE APPS SCRIPT</span>
+          <h1>muse技能包-來自亮亮</h1>
+          <p class="hero-sub">從表單到自動化通知，讓系統替你處理繁瑣庶務</p>
+          <p class="hero-lead">
+            結合 Google 表單、試算表、文件、Gmail 與 Apps Script，打造自動彙整問卷、產出研習證明與智慧分類回饋的實戰流程；搭配互動簡報與程式碼生成器，無程式基礎也能一步步上線。
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#units">從第一篇開始 →</a>
+            <a class="cta2" href="gen.html">GAS 生成器：選範本、填需求、產出程式碼 →</a>
+          </div>
+        </div>
+
+        <!-- 互動島嶼計時器 -->
+        <div class="island-stage" id="islandStage" aria-label="課堂互動島嶼倒數計時器">
+          <canvas class="island-canvas" id="islandCanvas"></canvas>
+          <div class="island-top">
+            <span class="island-pill">🏝️ 實作計時小島</span>
+            <span class="island-pill">點擊畫面可互動</span>
+          </div>
+          <div class="island-hud">
+            <div class="hud-time" id="hudTime">05:00</div>
+            <div class="hud-controls">
+              <button type="button" class="hud-btn" data-mins="3">3 分</button>
+              <button type="button" class="hud-btn active" data-mins="5">5 分</button>
+              <button type="button" class="hud-btn" data-mins="10">10 分</button>
+              <button type="button" class="hud-btn" id="hudCustom">自訂</button>
+              <button type="button" class="hud-btn" id="hudToggle">▶ 開始</button>
+              <button type="button" class="hud-btn" id="hudReset" title="重設">↺</button>
+              <button type="button" class="hud-btn" id="hudSound">🔔 音效開</button>
+              <button type="button" class="hud-btn" id="hudFs" title="全螢幕">⛶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 課前準備 -->
+    <section class="sec" id="prep">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">BEFORE WE START</span>
+          <h2>上課前先準備好</h2>
+          <p>先把環境與帳號準備妥當，實作過程就能順暢推進不卡關。</p>
+        </div>
+        <div class="prep-grid" id="prepGrid"></div>
+      </div>
+    </section>
+
+    <!-- 課程單元 -->
+    <section class="sec" id="units">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">CURRICULUM</span>
+          <h2>課程單元總覽</h2>
+          <p>四大實戰主題、循序漸進的雙欄式互動講義，點開即可跟著步驟操作。</p>
+        </div>
+
+        <div class="hl">
+          <div class="hl-item">
+            <h3>雙欄實作導引</h3>
+            <p>左側說明「要做的事、預期畫面、排錯提示」，右側直接提供可複製的提示詞與 Apps Script 程式碼。</p>
+          </div>
+          <div class="hl-item">
+            <h3>本機進度紀錄</h3>
+            <p>每個步驟的完成狀態自動記錄於瀏覽器，隨時掌握整體學習進度與待練習單元。</p>
+          </div>
+          <div class="hl-item">
+            <h3>內建 GAS 生成器</h3>
+            <p>依你的場景勾選觸發條件與服務項目，即可組合高品質 AI 提示詞或直接產生可部署腳本。</p>
+          </div>
+        </div>
+
+        <div class="track-toolbar">
+          <div class="track-tabs" id="trackTabs"></div>
+          <input
+            type="search"
+            class="track-search"
+            id="unitSearch"
+            placeholder="搜尋單元關鍵字（例如：PDF、Gmail、Gemini）"
+            aria-label="搜尋課程單元"
+          />
+        </div>
+
+        <div id="tracksContainer"></div>
+
+        <div class="tip-box">
+          <strong>互動講義操作小提示：</strong>
+          進入任意單元後，可透過上方步驟膠囊切換頁面、點選「標記本步已完成」追蹤進度，右側面板支援一鍵複製提示詞與程式碼，隨時也能點擊「GAS 生成器」客製屬於你單位的自動化腳本。
+        </div>
+      </div>
+    </section>
+
+    <!-- 工具與參考資源 -->
+    <section class="sec" id="resources">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">TOOLKIT & REFERENCES</span>
+          <h2>常用工具與參考資源</h2>
+          <p>搭配課程使用的自動化範本入口、指令工具與實作檢核資源。</p>
+        </div>
+        <div class="res-grid" id="resGrid"></div>
+      </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h3 class="footer-title">muse技能包-來自亮亮</h3>
+          <p>
+            本網站為純前端靜態教學系統範本，整合 Web Crypto API 通行門禁保護、互動實作簡報平臺與 Google Apps Script 提示詞生成器，可依各校或團隊需求自由擴充單元內容與教材資源。
+          </p>
+          <p class="footer-copy">
+            靜態架構可直接部署於 GitHub Pages · 內部資源採原生 Web Crypto API 門禁加密保護
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <a class="cta" href="gen.html">立即開啟 GAS 生成器 →</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/data/course-bundle.js"></script>
+  <script src="assets/gate.js"></script>
+  <script src="assets/island.js"></script>
+  <script>
+    (function () {
+      let activeTrack = 'all';
+      let keyword = '';
+
+      function makeCoverSvg(unit, trackIndex) {
+        const palettes = [
+          ['#fdf0e9', '#b93a10', '#f3c3af'],
+          ['#eaf4ef', '#1f6f54', '#a7d7c2'],
+          ['#eef2fb', '#2e5090', '#b8c9ee'],
+          ['#fbf4e4', '#9a5a0b', '#ebd197'],
+        ];
+        const [bg, fg, soft] = palettes[trackIndex % palettes.length];
+        return `
+          <svg viewBox="0 0 400 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="225" fill="${bg}"/>
+            <circle cx="338" cy="48" r="70" fill="${soft}" opacity="0.48"/>
+            <circle cx="52" cy="192" r="56" fill="${soft}" opacity="0.35"/>
+            <rect x="28" y="34" width="96" height="26" rx="13" fill="${fg}"/>
+            <text x="76" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">${unit.id}</text>
+            <rect x="28" y="78" width="230" height="14" rx="7" fill="${fg}" opacity="0.18"/>
+            <rect x="28" y="102" width="180" height="12" rx="6" fill="${fg}" opacity="0.12"/>
+            <rect x="28" y="152" width="344" height="44" rx="10" fill="#fff" opacity="0.86"/>
+            <text x="44" y="179" font-size="13" font-weight="700" fill="#231f1c" font-family="sans-serif">${unit.shortLabel || unit.title.slice(0, 18)}</text>
+          </svg>
+        `;
+      }
+
+      function renderPortal(course) {
+        // 跑馬燈
+        const tickerTrack = document.getElementById('tickerTrack');
+        const allUnits = [];
+        course.tracks.forEach((tr) => {
+          tr.units.forEach((u) => allUnits.push({ ...u, trackId: tr.id }));
+        });
+        const itemsHtml = allUnits
+          .map(
+            (u) =>
+              `<a class="ticker-item" href="deck/index.html?d=${encodeURIComponent(u.trackId)}&u=${encodeURIComponent(u.id)}"><span class="ticker-dot"></span><span>${u.id} · ${u.title}</span></a>`
+          )
+          .join('');
+        tickerTrack.innerHTML = itemsHtml + itemsHtml;
+
+        // 課前準備
+        const prepGrid = document.getElementById('prepGrid');
+        prepGrid.innerHTML = course.prep
+          .map(
+            (p, idx) => `
+            <article class="prep-card">
+              <div class="prep-num">${idx + 1}</div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </article>
+          `
+          )
+          .join('');
+
+        // 資源卡
+        const resGrid = document.getElementById('resGrid');
+        resGrid.innerHTML = course.resources
+          .map(
+            (r) => `
+            <article class="res-card">
+              <span class="res-tag">${r.tag}</span>
+              <h3>${r.title}</h3>
+              <p>${r.desc}</p>
+              <a class="res-link" href="${r.href}">${r.cta} →</a>
+            </article>
+          `
+          )
+          .join('');
+
+        // 軌道 Tabs
+        const tabsEl = document.getElementById('trackTabs');
+        const tabs = [{ id: 'all', label: '全部單元' }].concat(
+          course.tracks.map((t) => ({ id: t.id, label: t.shortTitle }))
+        );
+        tabsEl.innerHTML = tabs
+          .map(
+            (t) =>
+              `<button type="button" class="track-tab ${t.id === activeTrack ? 'active' : ''}" data-track="${t.id}">${t.label}</button>`
+          )
+          .join('');
+
+        tabsEl.querySelectorAll('.track-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTrack = btn.dataset.track;
+            tabsEl.querySelectorAll('.track-tab').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTracks(course);
+          });
+        });
+
+        document.getElementById('unitSearch').addEventListener('input', (e) => {
+          keyword = e.target.value.trim().toLowerCase();
+          renderTracks(course);
+        });
+
+        renderTracks(course);
+        window.initIslandWidget(document.getElementById('islandStage'));
+      }
+
+      function renderTracks(course) {
+        const container = document.getElementById('tracksContainer');
+        const filteredTracks = course.tracks.filter(
+          (t) => activeTrack === 'all' || t.id === activeTrack
+        );
+
+        const html = filteredTracks
+          .map((tr, tIdx) => {
+            const units = tr.units.filter((u) => {
+              if (!keyword) return true;
+              return (
+                u.id.toLowerCase().includes(keyword) ||
+                u.title.toLowerCase().includes(keyword) ||
+                u.summary.toLowerCase().includes(keyword)
+              );
+            });
+            if (!units.length) return '';
+            return `
+              <div class="track-group">
+                <div class="track-heading">
+                  <h3>${tr.title}</h3>
+                  <span>${units.length} 個單元</span>
+                </div>
+                <div class="mag">
+                  ${units
+                    .map(
+                      (u) => `
+                    <article class="tvol">
+                      <div class="tvol-cover">${makeCoverSvg(u, tIdx)}</div>
+                      <div class="tvol-body">
+                        <div class="tvol-meta">
+                          <span class="tagno">${u.id}</span>
+                          <span class="no">${tr.shortTitle}</span>
+                        </div>
+                        <h4>${u.title}</h4>
+                        <p>${u.summary}</p>
+                        <div class="acts">
+                          <a class="read" href="deck/index.html?d=${encodeURIComponent(tr.id)}&u=${encodeURIComponent(u.id)}">開啟互動簡報</a>
+                          <span class="step-badge">${u.steps.length} 個實作步驟</span>
+                        </div>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.innerHTML =
+          html ||
+          `<p style="color: var(--soft); padding: 24px 0;">找不到符合「${keyword}」的課程單元，請試著更換關鍵字。</p>`;
+      }
+
+      window.PortalGate.ensureUnlocked(renderPortal);
+    })();
+  </script>
+</body>
+</html>

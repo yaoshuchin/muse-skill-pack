@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAS 生成器｜muse技能包-來自亮亮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/gen.css" />
+</head>
+<body>
+  <div id="app" hidden>
+    <header class="top">
+      <div class="top-left">
+        <a class="back-link" href="index.html">← 回課程首頁</a>
+        <h1 class="top-title">Google Apps Script 需求與程式碼生成器</h1>
+      </div>
+      <span class="badge-ok">純前端組裝 · 表單資料不上傳第三方</span>
+    </header>
+
+    <main class="wrap">
+      <!-- 常用資源區 -->
+      <section class="res-strip" aria-label="開發規範與指令資源">
+        <article class="res-box">
+          <h3>GAS 開發規範（SKILL）</h3>
+          <p>將這份規範貼給任何 AI 聊天工具，可大幅減少權限錯置、重複寄信與寫死欄位等常見錯誤。</p>
+          <div class="res-actions">
+            <button type="button" class="btn btn-pri" id="copySkillBtn">複製規範全文</button>
+            <button type="button" class="btn" id="dlSkillBtn">下載 .md</button>
+          </div>
+        </article>
+        <article class="res-box">
+          <h3>clasp 命令列工具</h3>
+          <p>習慣使用 VS Code 或終端機開發時，可透過官方 clasp 工具從本機推送 Apps Script。</p>
+          <div class="res-actions">
+            <button type="button" class="btn" id="dlClaspBtn">下載快速上手 (.md)</button>
+            <a class="btn" href="https://script.google.com/home/usersettings" target="_blank" rel="noopener">開啟 GAS API 設定 ↗</a>
+          </div>
+        </article>
+        <article class="res-box">
+          <h3>互動講義與範例對照</h3>
+          <p>想邊看圖文步驟邊實作？可隨時前往互動簡報平臺查看每個單元的完整流程。</p>
+          <div class="res-actions">
+            <a class="btn" href="deck/index.html">前往互動簡報平臺 →</a>
+          </div>
+        </article>
+      </section>
+
+      <div class="grid" id="genForm">
+        <!-- 左欄：選範本＋填需求 -->
+        <div>
+          <section class="card">
+            <h2 class="step-title"><span class="step-num">STEP 1</span> 挑一個起手範本（可略過）</h2>
+            <div class="chips" id="featuredChips"></div>
+            <div class="lib-bar">
+              <select class="select" id="libCat" style="flex: 1;"></select>
+              <input type="search" class="input" id="libSearch" placeholder="搜尋範本關鍵字…" style="flex: 1.4;" />
+            </div>
+            <div class="lib-list" id="libList"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="step-title"><span class="step-num">STEP 2</span> 把想做的流程寫清楚</h2>
+            <div class="field">
+              <label for="fName">專案名稱</label>
+              <input class="input" id="fName" type="text" placeholder="例如：研習證明自動寄送系統" />
+            </div>
+            <div class="field">
+              <label for="fGoal">一句話說明目標</label>
+              <textarea class="textarea" id="fGoal" placeholder="說明觸發時機、資料來源與最後要完成的結果"></textarea>
+            </div>
+            <div class="field">
+              <label for="fSteps">流程步驟（選填）</label>
+              <textarea class="textarea" id="fSteps" placeholder="1. ...&#10;2. ..."></textarea>
+            </div>
+            <div class="field">
+              <label for="fDiff">客製調整與優先差異（最優先套用）</label>
+              <textarea class="textarea" id="fDiff" placeholder="例如：改為每週五下午執行、信件標題加上班級名稱、不要附件改放雲端連結"></textarea>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="fWho">適用情境</label>
+                <select class="select" id="fWho">
+                  <option value="不指定">不指定</option>
+                  <option value="學校行政／教師">學校行政／教師</option>
+                  <option value="企業團隊">企業團隊</option>
+                  <option value="社區或非營利組織">社區或非營利組織</option>
+                  <option value="個人生產力">個人生產力</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fOrg">單位或課程名稱（選填）</label>
+                <input class="input" id="fOrg" type="text" placeholder="例如：資訊研習組" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fFile">載入 CSV / TXT 欄位樣本（僅本機讀取前 20 行，不上傳）</label>
+              <input class="input" id="fFile" type="file" accept=".csv,.txt,.tsv,.json,.md" />
+            </div>
+            <div class="field">
+              <label for="fData">試算表欄位標題或資料樣本（選填）</label>
+              <textarea class="textarea" id="fData" placeholder="例如：時間戳記, 姓名, Email, 分數, 寄送狀態"></textarea>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="step-title"><span class="step-num">STEP 3</span> 勾選觸發方式、服務與保護機制</h2>
+            <div class="field">
+              <label>什麼時候執行</label>
+              <div class="checks">
+                <label class="check-item"><input type="radio" name="trig" value="menu" checked /> 按自訂選單才執行</label>
+                <label class="check-item"><input type="radio" name="trig" value="formSubmit" /> 表單一送出就執行</label>
+                <label class="check-item"><input type="radio" name="trig" value="onEdit" /> 試算表一修改就執行</label>
+                <label class="check-item"><input type="radio" name="trig" value="daily" /> 每天定時執行</label>
+                <label class="check-item"><input type="radio" name="trig" value="weekly" /> 每週定時執行</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>需要整合的 Google 服務</label>
+              <div class="checks">
+                <label class="check-item"><input type="checkbox" name="svc" value="menu" /> 試算表自訂選單</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="gmail" /> Gmail 寄信</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="docPdf" /> 文件範本轉 PDF</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="webapp" /> 做成網頁（Web App）</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="calendar" /> Google 日曆活動</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="gemini" /> 串接 Gemini AI</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="drive" /> 雲端硬碟檔案整理</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="doc" /> 產生 Google 文件</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="form" /> 建立／讀取表單</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="webhook" /> 外部通知 Webhook</label>
+                <label class="check-item"><input type="checkbox" name="svc" value="log" /> 寫入執行紀錄分頁</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>安全與防呆設定</label>
+              <div class="checks">
+                <label class="check-item"><input type="checkbox" name="safe" value="testMode" /> 測試模式（先只寄給自己）</label>
+                <label class="check-item"><input type="checkbox" name="safe" value="maskPii" /> 送 AI 前先遮罩個資</label>
+                <label class="check-item"><input type="checkbox" name="safe" value="idempotent" /> 重跑不重複（標記已處理）</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>寫作風格偏好</label>
+              <div class="checks">
+                <label class="check-item"><input type="checkbox" name="style" data-label="設定集中在最上方 CONFIG 物件，方便非工程人員修改" checked /> 設定集中在最上方</label>
+                <label class="check-item"><input type="checkbox" name="style" data-label="每段邏輯加上白話繁體中文註解" checked /> 加上白話中文註解</label>
+                <label class="check-item"><input type="checkbox" name="style" data-label="若有任何欄位或 ID 不明確，先問我 3 個問題再寫程式碼" /> 寫前先反問確認</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fMore">其他補充要求</label>
+              <input class="input" id="fMore" type="text" placeholder="例如：寄信主旨固定包含日期、限制每天最多寄 50 封" />
+            </div>
+          </section>
+        </div>
+
+        <!-- 右欄：產出提示詞或直接生成 -->
+        <div>
+          <section class="card">
+            <h2 class="step-title"><span class="step-num">STEP 4</span> 產出提示詞或直接生成程式碼</h2>
+            <div class="mode-tabs">
+              <button type="button" class="mode-tab active" data-mode="chat">方式一：交給 AI 聊天（免費推薦）</button>
+              <button type="button" class="mode-tab" data-mode="direct">方式二：填入自有 API Key 生成</button>
+            </div>
+
+            <!-- 模式一 -->
+            <div id="paneChat">
+              <div class="res-actions">
+                <button type="button" class="btn btn-pri" id="copyPromptBtn">複製完整提示詞</button>
+                <button type="button" class="btn" id="dlPromptBtn">下載 .txt</button>
+                <a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini ↗</a>
+                <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT ↗</a>
+                <span class="status-msg" id="promptStatus"></span>
+              </div>
+              <pre class="code-pre" id="promptOut"></pre>
+
+              <div class="field" style="margin-top: 16px;">
+                <label for="pasteBack">貼上 AI 回覆內容，一鍵抽出程式碼區塊</label>
+                <textarea class="textarea" id="pasteBack" placeholder="把 AI 回覆整段貼到這裡，點下方按鈕即可自動抽出乾淨程式碼"></textarea>
+              </div>
+              <div class="res-actions">
+                <button type="button" class="btn btn-pri" id="extractCodeBtn">抽出程式碼</button>
+                <button type="button" class="btn" id="copyExtractedBtn">複製抽出結果</button>
+              </div>
+              <pre class="code-pre" id="extractedOut">// 抽出後的程式碼會顯示於此</pre>
+            </div>
+
+            <!-- 模式二 -->
+            <div id="paneDirect" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="apiProvider">選擇模型平台</label>
+                  <select class="select" id="apiProvider">
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="apiKeyInput">您的 API 金鑰（僅存本機瀏覽器）</label>
+                  <input class="input" id="apiKeyInput" type="password" placeholder="貼上 API Key" autocomplete="off" />
+                </div>
+              </div>
+              <label class="check-item" style="margin-bottom: 12px;">
+                <input type="checkbox" id="rememberApiKey" />
+                <span>記住在此裝置的瀏覽器（不勾選則關閉分頁即清除）</span>
+              </label>
+              <div class="res-actions">
+                <button type="button" class="btn btn-pri" id="directGenBtn">直接生成 GAS 程式碼</button>
+                <span class="status-msg" id="directStatus"></span>
+              </div>
+              <pre class="code-pre" id="directOut">// 生成結果將顯示於此</pre>
+            </div>
+          </section>
+
+          <aside class="tips">
+            <h4>Apps Script 3 步驟貼上部署教學</h4>
+            <ol>
+              <li>開啟目標 Google 試算表 → 點擊上方選單「擴充功能」→「Apps Script」。</li>
+              <li>清空預設內容後貼上生成的 <code>Code.gs</code>（並依需要填入上方 <code>CONFIG</code> 參數）。</li>
+              <li>按下上方「儲存」與「執行」，首次執行依畫面提示完成 Google 帳號權限授權即可上線。</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/data/course-bundle.js"></script>
+  <script src="assets/gate.js"></script>
+  <script src="assets/gen_lib.js"></script>
+  <script src="assets/gen.js"></script>
+</body>
+</html>
