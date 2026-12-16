@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gas-agent 教學網站｜muse技能包-來自亮亮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .nav-link.is-current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ga-hero {
+      padding: clamp(32px, 4.5vw, 56px) 0;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.9), var(--bg));
+    }
+    .ga-hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .ga-summary-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 30px rgba(35, 31, 28, 0.08);
+    }
+    .ga-summary-box h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .ga-summary-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--soft);
+    }
+    .ga-summary-list li {
+      margin-bottom: 8px;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .roadmap-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(35, 31, 28, 0.04);
+    }
+    .roadmap-step {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .roadmap-card h3 {
+      margin: 0;
+      font-size: 17.5px;
+    }
+    .roadmap-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--soft);
+      flex: 1;
+    }
+    .roadmap-card li {
+      margin-bottom: 6px;
+    }
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .prompt-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #faf6ef;
+    }
+    .prompt-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .copy-mini {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .prompt-pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #1f1b16;
+      color: #f3ede3;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+    }
+    .chk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .chk-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .chk-item.is-checked {
+      background: #eef7f2;
+      border-color: #9ec8b2;
+    }
+    @media (max-width: 1080px) {
+      .roadmap-grid,
+      .chk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 860px) {
+      .ga-hero-grid,
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .roadmap-grid,
+      .chk-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" hidden>
+    <header class="site-nav">
+      <div class="wrap site-nav-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">M</span>
+          <span>muse技能包-來自亮亮</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽">
+          <a class="nav-link" href="index.html">課程首頁</a>
+          <a class="nav-link is-current" href="gas-agent.html" aria-current="page">gas-agent 教學網站</a>
+          <a class="nav-link" href="deck/index.html">互動簡報平臺</a>
+          <a class="nav-link primary" href="gen.html">GAS 生成器</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="ga-hero">
+      <div class="wrap ga-hero-grid">
+        <div>
+          <span class="hero-badge">GAS-AGENT LEARNING GUIDE</span>
+          <h1>gas-agent 教學網站｜學習資源與單元指南</h1>
+          <p class="hero-sub">從 Google 表單、試算表到 AI Agent 自動化協作的完整自學地圖</p>
+          <p class="hero-lead">
+            本分頁彙整了原創編寫的 Google Apps Script × AI Agent 學習路線、提示詞實戰範本與上線前安全檢查表，方便學員按步驟打通問卷彙整、文件 PDF 產出、Gmail 安全測試寄發與 AI 去個資分類。
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="deck/index.html?d=p1&u=U00&p=1">進入互動講義實作 →</a>
+            <a class="cta2" href="gen.html">開啟 GAS 生成器</a>
+            <a class="cta2" href="https://gas-agent-aliang.netlify.app" target="_blank" rel="noopener">外部參考站台 ↗</a>
+          </div>
+        </div>
+        <aside class="ga-summary-box">
+          <h3>本頁學習重點速覽</h3>
+          <ol class="ga-summary-list">
+            <li>先釐清觸發時機（選單、表單送出、定時排程）再寫程式碼。</li>
+            <li>善用 <code>CONFIG</code> 集中設定與 <code>PropertiesService</code> 保護金鑰。</li>
+            <li>批次寄信或產檔務必先開啟 <code>TEST_MODE</code> 並回寫處理狀態。</li>
+            <li>送交 AI 模型前先進行 Email 與電話等個資遮罩，再做人工抽查驗收。</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 四階段學習路線 -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">LEARNING ROADMAP</span>
+          <h2>四階段實戰學習路線</h2>
+          <p>依照順序逐步完成，每一階段都能產出一個可直接上線使用的校務小工具。</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <span class="roadmap-step">STAGE 01</span>
+            <h3>環境建置與試算表暖身</h3>
+            <ul>
+              <li>在雲端硬碟建立專屬練習資料夾</li>
+              <li>綁定試算表開啟 Apps Script 編輯器</li>
+              <li>完成 Google 帳號首次執行授權</li>
+              <li>建立 <code>onOpen()</code> 自訂選單入口</li>
+            </ul>
+            <a class="res-link" href="deck/index.html?d=p1&u=U00&p=1">前往 U00 實作 →</a>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-step">STAGE 02</span>
+            <h3>問卷彙整與即時儀表板</h3>
+            <ul>
+              <li>用 AI 設計 5 題內高回收率問卷</li>
+              <li>以試算表公式組出動態文字結論</li>
+              <li>設定 <code>onFormSubmit</code> 新回覆信件通知</li>
+              <li>透過 <code>doGet()</code> 發布手機版網頁摘要</li>
+            </ul>
+            <a class="res-link" href="deck/index.html?d=p1&u=U01&p=1">前往 U01–U02 實作 →</a>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-step">STAGE 03</span>
+            <h3>名單健檢與 PDF 證明批次寄發</h3>
+            <ul>
+              <li>用正則公式抓出重複與異常 Email</li>
+              <li>製作含 <code>{{姓名}}</code> 佔位符的文件範本</li>
+              <li>批次複製範本轉存 PDF 並回寫連結</li>
+              <li>開啟 <code>TEST_MODE</code> 安全驗證後寄發</li>
+            </ul>
+            <a class="res-link" href="deck/index.html?d=p2&u=U07&p=1">前往 U07–U08 實作 →</a>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-step">STAGE 04</span>
+            <h3>AI 去個資分類與人機協作驗收</h3>
+            <ul>
+              <li>正則遮罩文字中的 Email 與電話</li>
+              <li>以指令碼屬性安全保存 Gemini API Key</li>
+              <li>輸出 JSON 分類、情緒與一句重點</li>
+              <li>人工抽查 10 筆計算一致率並微調提示詞</li>
+            </ul>
+            <a class="res-link" href="deck/index.html?d=p3&u=U13&p=1">前往 U13–U19 實作 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可複製提示詞範本 -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">PROMPT PLAYBOOK</span>
+          <h2>AI Agent 協作提示詞範本</h2>
+          <p>點擊右上角「一鍵複製」，即可貼給 Gemini、ChatGPT 或 Claude 協助撰寫與除錯。</p>
+        </div>
+        <div class="prompt-grid" id="promptGrid"></div>
+      </div>
+    </section>
+
+    <!-- 上線前自我檢核表 -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-kicker">PRE-FLIGHT CHECKLIST</span>
+          <h2>自動化工具上線前安全檢查表</h2>
+          <p>勾選狀態會自動保存在本機瀏覽器，正式開放同事或學員使用前建議逐項確認。</p>
+        </div>
+        <div class="chk-grid" id="chkGrid"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h3 class="footer-title">muse技能包-來自亮亮｜gas-agent 教學網站指南</h3>
+          <p>
+            本分頁為原創編寫之 GAS × AI Agent 學習導覽與實作檢核工具，與互動簡報平臺及 GAS 生成器整合使用，全站皆受 Web Crypto API 門禁保護。
+          </p>
+          <p class="footer-copy">
+            靜態架構部署於 GitHub Pages · 外部參考網站權限與存取請依原站規範辦理
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <a class="cta" href="index.html">返回課程首頁 →</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/data/course-bundle.js"></script>
+  <script src="assets/gate.js"></script>
+  <script>
+    (function () {
+      const PROMPTS = [
+        {
+          title: '1. 試算表公式與欄位健檢提示詞',
+          text: `我有一份 Google 試算表，欄位依序為：時間戳記、姓名、Email、課程評分（1-5）、意見回饋。
+請幫我寫出兩個試算表公式：
+1. 檢查 Email 欄位是否空白、重複（COUNTIF）或格式異常（REGEXMATCH）。
+2. 在「儀表板」分頁自動組出一句包含「總份數」與「平均分數」的中文結論。`,
+        },
+        {
+          title: '2. Apps Script 安全批次寄信範本提示詞',
+          text: `請幫我撰寫一段 Google Apps Script，從試算表讀取「姓名、Email、證明連結、寄送狀態」欄位：
+- 最上方要有 CONFIG 物件，內含 TEST_MODE（預設 true）與 TEST_EMAIL。
+- 已經標記「已寄出」的列必須跳過，避免重複寄發。
+- 每寄出一封就立即回填寄送狀態與時間戳記，並加上 try/catch 錯誤處理。`,
+        },
+        {
+          title: '3. Apps Script 除錯與排錯提示詞',
+          text: `我在執行 Google Apps Script 時遇到以下錯誤訊息：
+【貼上執行紀錄紅字】
+
+我想要達成的功能是：【簡述目的】
+請用繁體中文條列告訴我：
+1. 問題發生的原因（例如權限、工作表名稱、null 值或配額）。
+2. 最直接的修改方式與修正後函式片段。`,
+        },
+        {
+          title: '4. AI Agent 任務拆解與驗收規劃提示詞',
+          text: `我想把「收集活動問卷 → 統計重點 → 產出結案摘要」交給 AI Agent 協助處理。
+請幫我拆成 4 個可驗證的小步驟，並標明：
+- 哪些步驟由試算表／Apps Script 自動執行
+- 哪些步驟需要遮罩個資後再交給 AI 整理
+- 最後由人工複核哪 3 項指標才算驗收通過`,
+        },
+      ];
+
+      const CHECKLIST = [
+        '所有 API 金鑰已改用 PropertiesService 儲存，程式碼零明文',
+        '批次寄信腳本已先以 TEST_MODE: true 寄給自己測試過',
+        '名單 Email 已執行 TRIM 去空白與格式健檢公式',
+        '試算表具備「處理狀態」欄，重複執行不會重複寄發',
+        '送往外部 AI 分析前已完成 Email 與電話遮罩去個資',
+        '已隨機抽樣 10 筆比對 AI 分類與人工判斷一致率',
+      ];
+
+      const CHK_STORAGE = 'gas_agent_checklist_v1';
+
+      function initGasAgentPage() {
+        const promptGrid = document.getElementById('promptGrid');
+        promptGrid.innerHTML = PROMPTS.map(
+          (p, i) => `
+          <article class="prompt-card">
+            <div class="prompt-head">
+              <h3>${p.title}</h3>
+              <button type="button" class="copy-mini" data-idx="${i}">一鍵複製</button>
+            </div>
+            <pre class="prompt-pre">${p.text.replace(/</g, '&lt;')}</pre>
+          </article>
+        `
+        ).join('');
+
+        promptGrid.querySelectorAll('.copy-mini').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            try {
+              await navigator.clipboard.writeText(PROMPTS[idx].text);
+              btn.textContent = '已複製 ✓';
+              setTimeout(() => (btn.textContent = '一鍵複製'), 1500);
+            } catch {
+              btn.textContent = '請手動複製';
+            }
+          });
+        });
+
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(CHK_STORAGE) || '{}');
+        } catch {
+          saved = {};
+        }
+
+        const chkGrid = document.getElementById('chkGrid');
+        function renderChecklist() {
+          chkGrid.innerHTML = CHECKLIST.map((label, idx) => {
+            const checked = !!saved[idx];
+            return `
+              <label class="chk-item ${checked ? 'is-checked' : ''}">
+                <input type="checkbox" data-chk="${idx}" ${checked ? 'checked' : ''} />
+                <span>${label}</span>
+              </label>
+            `;
+          }).join('');
+
+          chkGrid.querySelectorAll('input[data-chk]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              saved[cb.dataset.chk] = cb.checked;
+              localStorage.setItem(CHK_STORAGE, JSON.stringify(saved));
+              renderChecklist();
+            });
+          });
+        }
+        renderChecklist();
+      }
+
+      window.PortalGate.ensureUnlocked(initGasAgentPage);
+    })();
+  </script>
+</body>
+</html>

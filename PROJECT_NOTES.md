@@ -9,6 +9,7 @@
 - [x] 本機伺服器測試所有頁面、手機版響應式排版與門禁流程（全數通過）
 - [x] 專案名稱與頁面標題更新為「muse技能包-來自亮亮」，建立公開儲存庫 `yaoshuchin/muse-skill-pack`
 - [x] 啟用 GitHub Pages 並完成線上實測驗證（https://yaoshuchin.github.io/muse-skill-pack/）
+- [x] 新增「gas-agent 教學網站」分頁（`gas-agent.html`）並整合至全站導覽列
 
 ## 架構與踩坑筆記
 - **門禁設計**：`assets/gate.js` 負責檢查 `sessionStorage`，若未通過驗證則顯示全螢幕磨砂玻璃通行驗證遮罩；輸入正確通行金鑰後以 SHA-256 校驗並使用 PBKDF2 + AES-256-GCM 解密 `assets/data/course-bundle.js` 內的課程資料酬載。
